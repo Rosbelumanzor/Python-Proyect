@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC_EXPERT | Sistema de Diagnóstico</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+            <div>
+                <h2>PC_EXPERT</h2>
+                <span>SISTEMA INTELIGENTE</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MENÚ PRINCIPAL</div>
+
+        <nav>
+            <a href="#" class="nav-link active" data-section="inicio">
+                <i class="fa-solid fa-house"></i>
+                <span>Inicio</span>
+            </a>
+
+            <a href="#" class="nav-link" data-section="diagnostico">
+                <i class="fa-solid fa-stethoscope"></i>
+                <span>Diagnóstico</span>
+            </a>
+
+            <a href="#" class="nav-link" data-section="conocimiento">
+                <i class="fa-solid fa-database"></i>
+                <span>Base de conocimientos</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Sistema operativo
+                <strong>ACTIVO</strong>
+            </div>
+            <p>PC_EXPERT v1.0.0</p>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">PC_EXPERT / <span id="page-name">Inicio</span></p>
+                <h1 id="page-title">Panel principal</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="online-indicator">
+                    <span class="status-dot"></span>
+                    Sistema conectado
+                </div>
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- INICIO -->
+
+        <section id="inicio" class="page-section active">
+
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <span class="tag">SISTEMA EXPERTO</span>
+                    <h2>Bienvenido a PC_EXPERT</h2>
+                    <p>
+                        Identifica posibles fallas en tu computadora
+                        mediante un sistema inteligente de diagnóstico.
+                    </p>
+
+                    <button class="primary-button" onclick="mostrarSeccion('diagnostico')">
+                        Iniciar diagnóstico
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div class="welcome-icon">
+                    <i class="fa-solid fa-computer"></i>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Resumen del sistema</h2>
+                    <p>Información general de PC_EXPERT</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+                    <p>Reglas disponibles</p>
+                    <h3 id="total-reglas">--</h3>
+                    <span>Base de conocimientos</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <p>Estado del sistema</p>
+                    <h3>Activo</h3>
+                    <span>Backend conectado</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <p>Motor de diagnóstico</p>
+                    <h3>Python</h3>
+                    <span>Sistema basado en reglas</span>
+                </div>
+
+            </div>
+
+            <div class="info-panel">
+                <div class="info-icon">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <div>
+                    <h3>¿Cómo funciona PC_EXPERT?</h3>
+                    <p>
+                        El sistema analiza las respuestas del usuario,
+                        compara los síntomas con su base de conocimientos
+                        y proporciona una posible falla junto con su solución.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DIAGNOSTICO -->
+
+        <section id="diagnostico" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Diagnóstico de computadora</h2>
+                    <p>Responde las siguientes preguntas según el estado de tu equipo.</p>
+                </div>
+            </div>
+
+            <div class="diagnostic-card" id="formulario-diagnostico">
+
+                <div class="progress-header">
+                    <span>Progreso del diagnóstico</span>
+                    <strong id="progress-text">0 de 8</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progress-fill"></div>
+                </div>
+
+                <div id="preguntas-container"></div>
+
+                <div class="diagnostic-actions">
+                    <button class="secondary-button" id="reiniciar-btn">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        Reiniciar
+                    </button>
+
+                    <button class="primary-button" id="analizar-btn" disabled>
+                        Analizar equipo
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+
+                <p id="mensaje-error" class="error-message"></p>
+
+            </div>
+
+            <div id="resultado" class="result-card hidden">
+                <div class="result-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <span class="tag">ANÁLISIS COMPLETADO</span>
+                <h2 id="resultado-falla">Falla detectada</h2>
+
+                <div class="solution-box">
+                    <h3><i class="fa-solid fa-wrench"></i> Solución recomendada</h3>
+                    <p id="resultado-solucion"></p>
+                </div>
+
+                <button class="primary-button" onclick="nuevoDiagnostico()">
+                    Nuevo diagnóstico
+                    <i class="fa-solid fa-rotate"></i>
+                </button>
+            </div>
+
+        </section>
+
+        <!-- BASE DE CONOCIMIENTOS -->
+
+        <section id="conocimiento" class="page-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Base de conocimientos</h2>
+                    <p>Reglas y soluciones registradas en el sistema experto.</p>
+                </div>
+            </div>
+
+            <div id="conocimiento-container" class="knowledge-grid">
+                <p>Cargando información...</p>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>PC_EXPERT © 2026 | Sistema experto de diagnóstico informático</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
